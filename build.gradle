@@ -1,0 +1,49 @@
+plugins {
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+}
+
+// ---- Pick the target Minecraft version: -Pmc=1.21.10 / -Pmc=1.21.11 ----
+def mcTarget = project.property('mc').toString()
+def versionFile = file("versions/${mcTarget}.properties")
+if (!versionFile.exists()) {
+	throw new GradleException("Unknown Minecraft version '${mcTarget}'. Available: " +
+			file('versions').list().collect { it.replace('.properties', '') }.join(', '))
+}
+def vp = new Properties()
+versionFile.withInputStream { vp.load(it) }
+
+version = "${project.mod_version}+mc${mcTarget}"
+group = project.maven_group
+base.archivesName = 'fish-delivery-helper'
+
+// Separate build folder per Minecraft version so both jars can coexist.
+layout.buildDirectory = file("build/${mcTarget}")
+
+dependencies {
+	minecraft "com.mojang:minecraft:${vp.minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${vp.fabric_api_version}"
+}
+
+processResources {
+	def props = [
+			version             : project.version,
+			minecraft_dependency: vp.minecraft_dependency,
+			loader_version      : project.loader_version
+	]
+	inputs.properties props
+	filesMatching('fabric.mod.json') {
+		expand props
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+	it.options.encoding = 'UTF-8'
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
