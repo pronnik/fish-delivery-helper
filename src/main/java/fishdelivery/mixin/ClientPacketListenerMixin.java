@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class ClientPacketListenerMixin {
 	@Inject(method = "handleSoundEvent", at = @At("HEAD"), cancellable = true)
 	private void fdh$muteFishing(ClientboundSoundPacket packet, CallbackInfo ci) {
-		if (FishingSounds.shouldMute(packet.getSound(), packet.getX(), packet.getY(), packet.getZ())) ci.cancel();
+		if (FishingSounds.shouldMute(packet)) ci.cancel();
 	}
 
 	@Inject(method = "handleSoundEntityEvent", at = @At("HEAD"), cancellable = true)
