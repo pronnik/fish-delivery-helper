@@ -5,7 +5,8 @@
 	"client": [
 		"ContainerScreenAccessor",
 		"GuiMixin",
-		"ClientPacketListenerMixin"
+		"ClientPacketListenerMixin",
+		"FishingHookAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1
