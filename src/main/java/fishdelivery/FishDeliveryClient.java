@@ -8,6 +8,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.network.chat.Component;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -40,6 +41,8 @@ public class FishDeliveryClient implements ClientModInitializer {
 
 		ScreenFeatures.register();
 		ClientTickEvents.END_CLIENT_TICK.register(ClickTasks::tick);
+		ClientTickEvents.END_CLIENT_TICK.register(FishingSounds::tick);
+		UseItemCallback.EVENT.register(FishingSounds::onUseItem);
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> registerCommands(dispatcher));
 	}
 

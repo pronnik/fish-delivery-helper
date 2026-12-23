@@ -22,7 +22,7 @@ public class ModConfig {
 	public boolean enabled = false;
 
 	/** Bumped when defaults change in a way old config files must pick up. */
-	public static final int CURRENT_VERSION = 2;
+	public static final int CURRENT_VERSION = 3;
 	public int configVersion;
 
 	/** Title of the deliveries GUI (regex, case-insensitive). The mod reads requirements from item lore there. */
@@ -84,8 +84,6 @@ public class ModConfig {
 			"minecraft:entity.fishing_bobber.retrieve",
 			"minecraft:entity.fishing_bobber.splash"
 	));
-	/** Sounds closer than this (blocks) to you or to your own bobber are treated as yours and are not muted. */
-	public double ownSoundRadius = 3.0;
 
 	// ---------------------------------------------------------------------------------------------
 
@@ -108,6 +106,7 @@ public class ModConfig {
 			}
 		}
 		if (cfg == null) cfg = new ModConfig();
+		if (cfg.configVersion == 2) cfg.configVersion = CURRENT_VERSION; // v3 only changed sound options
 		if (cfg.configVersion < CURRENT_VERSION) {
 			// Old config: take the new recognition defaults (user switches like enabled/hud are kept).
 			ModConfig d = new ModConfig();
