@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"package": "fishdelivery.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"ContainerScreenAccessor",
+		"ClientPacketListenerMixin",
+		"FishingHookAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
