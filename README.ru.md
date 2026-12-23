@@ -3,7 +3,12 @@
 Клиентский Fabric-мод для серверов с PyroFishingPro: помогает собирать рыбу для доставок.
 Нужен только на клиенте, на сервер ставить не надо.
 
-Версии: Minecraft **1.21.10** и **1.21.11** (Fabric Loader 0.16.0+, нужен Fabric API).
+Нужен Fabric API, а также:
+
+| Minecraft | Fabric Loader | Java |
+|---|---|---|
+| **26.3** | 0.19.3+ | 25 |
+| **1.21.11**, **1.21.10** | 0.16.0+ | 21 |
 
 ## Включение и выключение
 
@@ -102,6 +107,9 @@ gradlew build -Pmc=1.21.10 # Minecraft 1.21.10
 Готовые файлы:
 - `build/1.21.11/libs/fish-delivery-helper-1.2.0+mc1.21.11.jar`
 - `build/1.21.10/libs/fish-delivery-helper-1.2.0+mc1.21.10.jar`
+
+Версия для Minecraft 26.3 — отдельный проект в папке [`mc26`](mc26). Запустите `build-26.3.bat`,
+готовый файл: `mc26/build/libs/fish-delivery-helper-1.2.0+mc26.3.jar`.
 
 Положите jar своей версии в `.minecraft/mods` вместе с Fabric API.
 

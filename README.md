@@ -4,7 +4,12 @@
 
 Client-side Fabric mod for servers running PyroFishingPro. It tracks which fish your deliveries need and helps you collect them.
 
-Minecraft **1.21.10** and **1.21.11**. Requires Fabric Loader 0.16.0+ and Fabric API.
+Requires Fabric API and:
+
+| Minecraft | Fabric Loader | Java |
+|---|---|---|
+| **26.3** | 0.19.3+ | 25 |
+| **1.21.11**, **1.21.10** | 0.16.0+ | 21 |
 
 ## Features
 
@@ -43,6 +48,8 @@ Collecting and sorting automate inventory clicks. Some servers forbid this, so c
 ## Building
 
 Requires JDK 25. On Windows run `build-all.bat`; elsewhere run `sh gradlew build -Pmc=1.21.11` (or `1.21.10`). Jars are written to `build/<version>/libs`.
+
+The Minecraft 26.3 port is a separate project in [`mc26`](mc26): run `build-26.3.bat`, or `sh gradlew build` inside `mc26`. The jar is written to `mc26/build/libs`.
 
 ## Credits
 
