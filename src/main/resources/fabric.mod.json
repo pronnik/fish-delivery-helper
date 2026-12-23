@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "fishdeliveryhelper",
+	"version": "${version}",
+	"name": "Fish Delivery Helper",
+	"description": "Client-side helper for PyroFishingPro deliveries: highlights needed fish, collects them from containers, sorts containers by name and shows a HUD list.",
+	"authors": ["Hlop_"],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["fishdelivery.FishDeliveryClient"]
+	},
+	"mixins": ["fishdeliveryhelper.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "${minecraft_dependency}",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
