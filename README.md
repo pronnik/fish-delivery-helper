@@ -9,6 +9,7 @@ Requires Fabric API and:
 | Minecraft | Fabric Loader | Java |
 |---|---|---|
 | **26.3** | 0.19.3+ | 25 |
+| **26.1.2** | 0.18.4+ | 25 |
 | **1.21.11**, **1.21.10** | 0.16.0+ | 21 |
 
 ## Features
@@ -49,7 +50,7 @@ Collecting and sorting automate inventory clicks. Some servers forbid this, so c
 
 Requires JDK 25. On Windows run `build-all.bat`; elsewhere run `sh gradlew build -Pmc=1.21.11` (or `1.21.10`). Jars are written to `build/<version>/libs`.
 
-The Minecraft 26.3 port is a separate project in [`mc26`](mc26): run `build-26.3.bat`, or `sh gradlew build` inside `mc26`. The jar is written to `mc26/build/libs`.
+The 26.x ports are separate projects: [`mc26`](mc26) for 26.3 and [`mc26-1`](mc26-1) for 26.1.2. Run `build-26.3.bat` or `build-26.1.2.bat`, or `sh gradlew build` inside the project folder. The jar is written to its `build/libs`.
 
 ## Credits
 

@@ -8,6 +8,7 @@
 | Minecraft | Fabric Loader | Java |
 |---|---|---|
 | **26.3** | 0.19.3+ | 25 |
+| **26.1.2** | 0.18.4+ | 25 |
 | **1.21.11**, **1.21.10** | 0.16.0+ | 21 |
 
 ## Включение и выключение
@@ -108,8 +109,9 @@ gradlew build -Pmc=1.21.10 # Minecraft 1.21.10
 - `build/1.21.11/libs/fish-delivery-helper-1.2.0+mc1.21.11.jar`
 - `build/1.21.10/libs/fish-delivery-helper-1.2.0+mc1.21.10.jar`
 
-Версия для Minecraft 26.3 — отдельный проект в папке [`mc26`](mc26). Запустите `build-26.3.bat`,
-готовый файл: `mc26/build/libs/fish-delivery-helper-1.2.0+mc26.3.jar`.
+Версии для Minecraft 26.x — отдельные проекты. Готовый jar появится в `build/libs` внутри папки проекта:
+- 26.3 — папка [`mc26`](mc26), запустите `build-26.3.bat`;
+- 26.1.2 — папка [`mc26-1`](mc26-1), запустите `build-26.1.2.bat`.
 
 Положите jar своей версии в `.minecraft/mods` вместе с Fabric API.
 
